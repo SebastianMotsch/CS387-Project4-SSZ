@@ -1,0 +1,5 @@
+curve,levels,playable,randomAvgError,randomBestError,searchError
+rising,5,5,9.51,2.44,1.27
+peak,5,5,9.59,2.84,1.32
+twopeaks,5,5,9.5,2.39,1.69
+rollercoaster,5,5,10.15,2.85,1.03

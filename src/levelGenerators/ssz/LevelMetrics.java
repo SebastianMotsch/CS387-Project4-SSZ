@@ -12,19 +12,27 @@ public class LevelMetrics {
     public double verticality;
 
     public LevelMetrics(String level) {
+        this(level, 0, -1);
+    }
+
+    public LevelMetrics(String level, int startX, int endX) {
         String[] rows = level.split("\\r?\\n");
-        width = rows[0].length();
+        int fullWidth = rows[0].length();
+        if (endX < 0 || endX > fullWidth) {
+            endX = fullWidth;
+        }
+        width = endX - startX;
         int height = rows.length;
-        char[][] map = new char[width][height];
+        char[][] map = new char[fullWidth][height];
         for (int y = 0; y < height; y++) {
-            for (int x = 0; x < width; x++) {
+            for (int x = 0; x < fullWidth; x++) {
                 map[x][y] = rows[y].charAt(x);
             }
         }
 
         int currentGap = 0;
         int lastTop = -1;
-        for (int x = 0; x < width; x++) {
+        for (int x = startX; x < endX; x++) {
             if (map[x][height - 1] == '-') {
                 gapColumns++;
                 currentGap++;
@@ -65,6 +73,19 @@ public class LevelMetrics {
 
         difficulty = 100.0 * (enemies + gapColumns) / width;
         verticality = 100.0 * heightChange / width;
+    }
+
+    public static double[] sectionDifficulty(String level, int sections) {
+        int fullWidth = level.split("\\r?\\n")[0].length();
+        int start = 6;
+        int end = fullWidth - 10;
+        double[] result = new double[sections];
+        for (int i = 0; i < sections; i++) {
+            int a = start + (end - start) * i / sections;
+            int b = start + (end - start) * (i + 1) / sections;
+            result[i] = new LevelMetrics(level, a, b).difficulty;
+        }
+        return result;
     }
 
     private int topSolid(char[][] map, int x, int height) {
