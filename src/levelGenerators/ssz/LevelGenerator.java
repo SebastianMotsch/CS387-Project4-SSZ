@@ -172,7 +172,7 @@ public class LevelGenerator implements MarioLevelGenerator {
             addGroundColumn();
         }
         char top = 't';
-        if (c.enemies > 0) {
+        if (c.enemies > 0 && c.height < MAX_PIPE) {
             top = 'T';
         }
         char[] left = addGroundColumn();

@@ -32,8 +32,26 @@ public class PlayLevel {
     }
 
     public static void main(String[] args) {
+        String path = "./levels/SSZ/chunk/lvl-1.txt";
+        boolean human = false;
+        if (args.length > 0) {
+            path = args[0];
+        }
+        if (args.length > 1 && args[1].equals("human")) {
+            human = true;
+        }
+
+        String level = getLevel(path);
+        if (level.isEmpty()) {
+            System.out.println("Could not read level: " + path);
+            return;
+        }
+
         MarioGame game = new MarioGame();
-        // printResults(game.playGame(getLevel("../levels/original/lvl-1.txt"), 200, 0));
-        printResults(game.runGame(new agents.robinBaumgarten.Agent(), getLevel("./levels/original/lvl-1.txt"), 20, 0, true));
+        if (human) {
+            printResults(game.playGame(level, 200, 0));
+        } else {
+            printResults(game.runGame(new agents.robinBaumgarten.Agent(), level, 40, 0, true));
+        }
     }
 }
