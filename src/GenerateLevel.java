@@ -1,5 +1,4 @@
 import engine.core.MarioGame;
-import engine.core.MarioLevelGenerator;
 import engine.core.MarioLevelModel;
 import engine.core.MarioResult;
 import engine.core.MarioTimer;
@@ -22,10 +21,26 @@ public class GenerateLevel {
     }
 
     public static void main(String[] args) {
-        MarioLevelGenerator generator = new levelGenerators.notch.LevelGenerator();
+        long seed = 1;
+        boolean human = false;
+        if (args.length > 0) {
+            seed = Long.parseLong(args[0]);
+        }
+        if (args.length > 1 && args[1].equals("human")) {
+            human = true;
+        }
+
+        levelGenerators.ssz.LevelGenerator generator = new levelGenerators.ssz.LevelGenerator(seed);
         String level = generator.getGeneratedLevel(new MarioLevelModel(150, 16), new MarioTimer(5 * 60 * 60 * 1000));
+        System.out.println("Seed: " + seed);
+        System.out.println("Chunks: " + generator.getLastChunks());
+        System.out.println(level);
+
         MarioGame game = new MarioGame();
-        // printResults(game.playGame(level, 200, 0));
-        printResults(game.runGame(new agents.robinBaumgarten.Agent(), level, 20, 0, true));
+        if (human) {
+            printResults(game.playGame(level, 200, 0));
+        } else {
+            printResults(game.runGame(new agents.robinBaumgarten.Agent(), level, 40, 0, true));
+        }
     }
 }
